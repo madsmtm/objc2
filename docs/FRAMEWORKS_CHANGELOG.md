@@ -37,6 +37,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 * Added missing `AudioToolbox` unions and functions using these.
 * Added unsigned `CFNumber` methods (`new_usize`, `as_u32` etc.).
 * Added `ns_dictionary!` and `cf_dictionary!` convenience macros.
+* Added `VZUSBPassthroughDeviceConfiguration::initWithDevice` in `objc2-virtualization`, behind the new `"objc2-accessory-access"` feature.
 
 ### Changed
 * Updated SDK from Xcode 26.0.1 to 27.1.

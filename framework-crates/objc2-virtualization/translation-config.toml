@@ -14,5 +14,4 @@ class.VZMACAddress.methods.ethernetAddress.skipped = true
 class.VZVmnetNetworkDeviceAttachment.methods."initWithNetwork:".skipped = true
 class.VZVmnetNetworkDeviceAttachment.methods.network.skipped = true
 
-# Needs `AAUSBAccessory` from newer `AccessoryAccess` framework
-class.VZUSBPassthroughDeviceConfiguration.methods."initWithDevice:".skipped = true
+external.AAUSBAccessory.module = "AccessoryAccess.AAUSBAccessory"

@@ -23,6 +23,7 @@ dispatch2 = { workspace = true, optional = true, features = [
     "objc2",
 ] }
 objc2 = { workspace = true, features = ["std"] }
+objc2-accessory-access = { workspace = true, optional = true, features = ["AAUSBAccessory"] }
 objc2-app-kit = { workspace = true, optional = true, features = [
     "NSAccessibilityProtocols",
     "NSAnimation",
@@ -50,6 +51,7 @@ targets = [
     "aarch64-apple-darwin",
     "x86_64-apple-darwin",
 ]
+features = ["objc2-accessory-access"]
 
 [features]
 default = [
@@ -205,6 +207,7 @@ alloc = []
 bitflags = ["dep:bitflags"]
 block2 = ["dep:block2"]
 dispatch2 = ["dep:dispatch2"]
+objc2-accessory-access = ["dep:objc2-accessory-access"]
 objc2-app-kit = ["dep:objc2-app-kit"]
 objc2-core-foundation = ["dep:objc2-core-foundation"]
 objc2-security = ["dep:objc2-security"]
