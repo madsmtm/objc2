@@ -48,6 +48,7 @@ default = [
     "BAManagedAssetPackDownloadDelegate",
     "BAManagedDownloaderExtension",
     "BAManagedError",
+    "BASizeCalculationMethod",
     "BATypes",
     "BAURLDownload",
     "bitflags",
@@ -116,6 +117,7 @@ BAManagedError = [
     "objc2-foundation/NSError",
     "objc2-foundation/NSString",
 ]
+BASizeCalculationMethod = []
 BATypes = []
 BAURLDownload = [
     "objc2-foundation/NSObject",

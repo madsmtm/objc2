@@ -504,6 +504,7 @@ default = [
     "UITrait",
     "UITraitCollection",
     "UITraitListEnvironment",
+    "UITraitNavigationTitleAlignment",
     "UIUpdateActionPhase",
     "UIUpdateInfo",
     "UIUpdateLink",
@@ -2007,6 +2008,7 @@ UITraitCollection = [
     "objc2-foundation/NSString",
 ]
 UITraitListEnvironment = []
+UITraitNavigationTitleAlignment = []
 UIUpdateActionPhase = []
 UIUpdateInfo = ["objc2-foundation/NSDate"]
 UIUpdateLink = []
