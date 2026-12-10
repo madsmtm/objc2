@@ -3361,7 +3361,7 @@ impl Stmt {
                         )?;
                         // External enums can be safely constructed from the
                         // raw value, and as such it is safe to expose it
-                        // directly without causing unsoundess in external
+                        // directly without causing unsoundness in external
                         // libraries (but it will likely lead to an exception
                         // or a crash, if the invalid value is used).
                         //

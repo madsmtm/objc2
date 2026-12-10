@@ -842,7 +842,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `NSSet` methods, thereby making sure that the types are actually correct
   to use in such hashing collections.
 * **BREAKING**: Added `HasStableHash` requirement on `NSDictionary` and
-  `NSSet` creation methods, fixing a long-standing soundess issue.
+  `NSSet` creation methods, fixing a long-standing soundness issue.
 * Fixed the protocol names of `NSAccessibilityElementProtocol`,
   `NSTextAttachmentCellProtocol` and `NSFileProviderItemProtocol`.
 * **BREAKING**: Generic types no longer strictly require `Message` (although
