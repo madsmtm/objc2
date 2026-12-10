@@ -273,6 +273,7 @@ supported, or if you disagree with the given reasoning.
 | `GSS` | Very C-centric and old. |
 | `GeoToolbox` | Swift-only. |
 | `GroupActivities` | Swift-only. |
+| `HomeExtensions` | TODO. Compile time only, not actually in any OS yet.. |
 | `Hypervisor` | Very low-level, consider crates like `applevisor` instead. |
 | `ICADevices` | Deprecated, use ImageCaptureCore instead. |
 | `IdentityDocumentServices` | Swift-only. |
