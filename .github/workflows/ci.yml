@@ -633,7 +633,7 @@ jobs:
 
   test-gnustep:
     name: ${{ matrix.name }}
-    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
+    runs-on: ${{ matrix.os }}
     needs:
     - fmt
     - lint
@@ -644,6 +644,9 @@ jobs:
       matrix:
         include:
         - name: Test GNUStep with libobjc2 v1.9
+          # Use 24.04 for now, since the prebuilt libdispatch we're using seems to require
+          # a version of libxml2 .so that doesn't exist in Ubuntu 26.
+          os: ubuntu-24.04
           target: x86_64-unknown-linux-gnu
           runtime: gnustep-1-9
           libobjc2: "1.9"
@@ -654,6 +657,7 @@ jobs:
         #   runtime: gnustep-2-0
         #   libobjc2: "2.0"
         - name: Test GNUStep with libobjc2 v2.1 on nightly
+          os: ubuntu-24.04
           target: x86_64-unknown-linux-gnu
           nightly: true
           runtime: gnustep-2-1
