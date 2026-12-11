@@ -47,7 +47,17 @@ impl<'a> MethodEncodingIter<'a> {
         // libobjc2: https://github.com/gnustep/libobjc2/blob/v2.1/encoding2.c
         // objc4: https://github.com/apple-oss-distributions/objc4/blob/objc4-841.13/runtime/objc-typeencoding.mm
 
-        let encoding = EncodingBox::from_start_of_str(&mut self.s)?;
+        // Some classes (observed: `AVCaptureDevice_Tundra` on macOS 26) register
+        // `bool`-returning methods such as `-isKindOfClass:` with a bit-field
+        // `b` that has no width, e.g. `b@:#`. That is not parseable as a
+        // bit-field, so read it as the `bool` it stands for.
+        let encoding = match self.s.strip_prefix('b') {
+            Some(rest) if !rest.starts_with(|c: char| c.is_ascii_digit()) => {
+                self.s = rest;
+                EncodingBox::Bool
+            }
+            _ => EncodingBox::from_start_of_str(&mut self.s)?,
+        };
         let stack_layout = parse_stack_layout(&mut self.s)?;
 
         Ok((encoding, stack_layout))
@@ -188,6 +198,21 @@ mod tests {
                 (EncodingBox::Int, Some(48)),
             ],
         );
+    }
+
+    #[test]
+    fn parse_bitfield_without_width() {
+        assert_encoding_extract(
+            "b@:#",
+            &[
+                (EncodingBox::Bool, None),
+                (EncodingBox::Object, None),
+                (EncodingBox::Sel, None),
+                (EncodingBox::Class, None),
+            ],
+        );
+        // A bit-field with a width is unaffected.
+        assert_encoding_extract("b8", &[(EncodingBox::BitField(8, None), None)]);
     }
 
     #[test]
