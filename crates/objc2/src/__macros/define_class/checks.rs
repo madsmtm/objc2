@@ -68,7 +68,13 @@ where
     let (ivar_name, drop_flag_name) = ivar_drop_flag_names::<T>();
 
     let superclass = <T::Super as ClassType>::class();
-    let cls = if let Some(builder) = ClassBuilder::new(c_name, superclass) {
+
+    #[cfg(feature = "unique-class-names")]
+    let builder = ClassBuilder::new_unique(c_name, superclass);
+    #[cfg(not(feature = "unique-class-names"))]
+    let builder = ClassBuilder::new(c_name, superclass);
+
+    let cls = if let Some(builder) = builder {
         let mut this = ClassBuilderHelper {
             builder,
             p: PhantomData,
