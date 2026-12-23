@@ -65,6 +65,9 @@ impl NSString {
     /// [`Display` implementation][display-impl] over this method when
     /// possible.
     ///
+    /// Returns an empty string if the string has no UTF-8 representation (e.g.
+    /// it contains a lone surrogate) and `UTF8String` returns NULL.
+    ///
     /// [`to_string`]: alloc::string::ToString::to_string
     /// [display-impl]: NSString#impl-Display-for-NSString
     ///

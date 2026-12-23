@@ -1,10 +1,15 @@
 #![cfg(feature = "NSString")]
 use alloc::format;
 use alloc::string::ToString;
+use core::ffi::c_char;
+use core::ptr;
 
-use objc2::rc::autoreleasepool;
-use objc2::{msg_send, sel, ClassType};
+use objc2::rc::{autoreleasepool, Retained};
+use objc2::runtime::NSObject;
+use objc2::{define_class, msg_send, sel, ClassType};
 
+#[cfg(not(feature = "gnustep-1-7"))]
+use crate::NSStringEncoding;
 use crate::{ns_string, NSObjectProtocol, NSString};
 
 #[test]
@@ -53,6 +58,44 @@ fn test_utf8() {
         assert_eq!(s.to_str(pool), expected);
     });
     assert_eq!(s.to_string(), expected);
+}
+
+// Apple's `NSString` returns NULL from `UTF8String` (and 0 from
+// `lengthOfBytesUsingEncoding:`) for strings with no UTF-8 representation,
+// such as ones containing lone surrogates. Emulate that with a subclass, since
+// not all implementations allow creating such a string.
+#[test]
+fn test_null_utf8_string() {
+    // GNUStep declares `NSStringEncoding` differently.
+    #[cfg(not(feature = "gnustep-1-7"))]
+    type Encoding = NSStringEncoding;
+    #[cfg(feature = "gnustep-1-7")]
+    type Encoding = i32;
+
+    define_class!(
+        #[unsafe(super(NSString, NSObject))]
+        struct NullUtf8String;
+
+        impl NullUtf8String {
+            #[unsafe(method(UTF8String))]
+            fn utf8_string(&self) -> *const c_char {
+                ptr::null()
+            }
+
+            #[unsafe(method(lengthOfBytesUsingEncoding:))]
+            fn length_of_bytes(&self, _encoding: Encoding) -> usize {
+                0
+            }
+        }
+    );
+
+    let s: Retained<NullUtf8String> = unsafe { msg_send![NullUtf8String::class(), new] };
+
+    autoreleasepool(|pool| unsafe {
+        assert_eq!(s.to_str(pool), "");
+    });
+    assert_eq!(s.to_string(), "");
+    assert_eq!(format!("{:?}", **s), r#""""#);
 }
 
 #[test]
