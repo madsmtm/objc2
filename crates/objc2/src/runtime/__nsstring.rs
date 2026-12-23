@@ -31,6 +31,10 @@ pub unsafe fn nsstring_len(obj: &NSObject) -> NSUInteger {
 ///
 /// Uses [`UTF8String`] under the hood.
 ///
+/// Returns an empty string if `UTF8String` returns NULL, which happens when
+/// the string has no UTF-8 representation (e.g. it contains a lone
+/// surrogate).
+///
 /// [`UTF8String`]: https://developer.apple.com/documentation/foundation/nsstring/1411189-utf8string?language=objc
 ///
 ///
@@ -82,6 +86,11 @@ pub unsafe fn nsstring_to_str<'r, 's: 'r, 'p: 'r>(
     let bytes: *const c_char = unsafe { msg_send![obj, UTF8String] };
     let bytes: *const u8 = bytes.cast();
 
+    // `UTF8String` is nullable, see above.
+    if bytes.is_null() {
+        return "";
+    }
+
     // SAFETY: Caller ensures that the object is an instance of `NSString`.
     let len = unsafe { nsstring_len(obj) };
 
@@ -91,8 +100,8 @@ pub unsafe fn nsstring_to_str<'r, 's: 'r, 'p: 'r>(
     //
     // `len` is the length of the string in the UTF-8 encoding.
     //
-    // `bytes` is a null-terminated C string (with length = len + 1), so
-    // it is never a NULL pointer.
+    // `bytes` was checked to be non-NULL above, and is a null-terminated C
+    // string (with length = len + 1).
     let bytes: &'r [u8] = unsafe { slice::from_raw_parts(bytes, len) };
 
     // SAFETY: The bytes are valid UTF-8.
