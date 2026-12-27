@@ -204,6 +204,11 @@ class.NSOpenPanel.methods.openPanel.return.nullability = "nullable"
 class.NSOpenPanel.methods.init.return.nullability = "nullable"
 class.NSOpenPanel.methods.new.return.nullability = "nullable"
 
+# AppKit can return nil when the drag cannot start.
+# https://github.com/madsmtm/objc2/issues/905
+class.NSWindow.methods."beginDraggingSessionWithItems:event:source:".return.nullability = "nullable"
+class.NSView.methods."beginDraggingSessionWithItems:event:source:".return.nullability = "nullable"
+
 ###
 ### Fixing pointer bounds.
 ###
